@@ -1,0 +1,581 @@
+/*
+ *
+ Autor: @Félix Corral
+ *
+ */
+
+
+
+/*___Fuentes___*/
+@font-face {
+  font-family: "punk3";
+  src: url("src/fonts/Punk3.ttf");
+}
+@font-face {
+  font-family: "punk4";
+  src: url("src/fonts/Punk4.ttf");
+}
+
+
+
+html {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  font-family: arial;
+}
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding:  0;
+  background-image:url("src/imgs/fondo.jpg");
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+
+
+/*___HEADER___*/
+:root{
+  max-width: var(--maxSiteWidth);
+}
+main{
+  margin: 90px auto;
+  padding: 1em;
+}
+header {
+  display: flex;
+  flex-flow: row nowrap;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  border-bottom: rgba(44,44,44,.6) 1px solid;
+  margin: 0 auto 0 auto;
+  background-color: rgb(22, 22, 22, 0.8);
+  z-index: 2;
+}
+.logo {
+  height: 80px;
+  flex: 0 0 200px;
+  font-size: 42px;
+  display: block;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  margin: 14px auto;
+  padding-right: 1em;
+}
+header > a > pre {
+  font-size: 0.90em;
+  margin-top: -0.05em;
+  margin-left: 1em;
+  font-family: "punk3";
+}
+header > a:hover {
+  -webkit-transform: scale(1.15);
+  transform: scale(1.15);
+  transition: transform 0.75s;
+}
+
+
+/*___MENU___*/
+header ul, menu, dir {
+  margin-block-end: 0;
+  margin-block-start: 0;
+  padding-inline-start: 0;
+  -webkit-padding-start: 0;
+}
+nav a {
+  text-align: left;
+}
+a {
+  text-decoration: none;
+  color: rgb(255, 255, 20);
+}
+nav a pre {
+  font-family: "punk4";
+  font-size: 1.15em;
+}
+nav a:hover {
+  color: rgb(22, 22, 22);
+  background-color: rgb(255, 255, 20);
+  transition:all 0.75s;
+}
+nav {
+  flex: 1 auto;
+  transition:all 2s;
+}
+.MenuPrincipal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 80px auto 0 auto;
+  height: 90%;
+  height: calc(100% - 79px);
+  width: 100%;
+  flex-flow: column nowrap;
+  align-content: stretch;
+  display: none;
+}
+.MenuPrincipal a {
+  flex: 1;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  display: flex;
+}
+.MenuPrincipal > li {
+  flex: 1;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px dotted rgba(22,22,22,0.3);
+  background-color: rgb(22, 22, 22, 0.8);
+}
+
+
+  
+/*___MENU_ESTRECHO___*/
+#btnCheck {
+  display: none;
+}
+#btnCheck:checked ~ .MenuPrincipal {
+  display: flex;
+}
+#botonCheck {
+  width: 80px;
+  height: 80px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#botonCheck-icon:after,
+#botonCheck-icon:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -9px;
+}
+#botonCheck-icon:after {
+  top: 9px;
+}
+#botonCheck-icon {
+  position: relative;
+  display: block;
+}
+#botonCheck-icon,
+#botonCheck-icon:after,
+#botonCheck-icon:before {
+  width: 100%;
+  height: 5px;
+  background-color:rgb(255, 255, 20);
+  transition: all 0.3s;
+  backface-visibility: hidden;
+  border-radius: 2px;
+}
+
+
+
+/*___MENÚ_ACTIVO___*/
+#btnCheck:checked ~ #botonCheck > #botonCheck-icon {
+  background-color: transparent;
+}
+#btnCheck:checked ~ #botonCheck > #botonCheck-icon:before {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+#btnCheck:checked ~ #botonCheck > #botonCheck-icon:after {
+  transform: rotate(-45deg) translate(7px, -8px);
+}
+  
+/*___MENU_ANCHO___*/
+@media only screen and (min-width: 1080px) {
+    header,
+    .MenuPrincipal,
+    nav,
+    main,
+    article,
+    footer {
+      max-width: var(--maxSiteWidth);
+    }
+    #botonCheck {
+      display: none;
+    }
+    .MenuPrincipal {
+      position: initial;
+      display: flex;
+      flex-flow: row nowrap;
+      flex-direction: row;
+      justify-content: flex-end;
+      height: 80px;
+      margin-top: 0;
+    }
+    .MenuPrincipal > li {
+      flex: 1 0 auto;
+      border-bottom: none;
+      background: transparent;
+      align-items: initial;
+    }
+    .MenuPrincipal a {
+      font-size: 22px;
+      width: auto;
+      padding-left: 16px;
+    }
+  }
+
+
+
+/*___CONTENIDO___*/
+.contenido {
+  padding-top: 5em;
+  padding-bottom: 3em;
+}
+.art3 {
+  display: flex;
+  justify-content: center;
+  font-family: "punk4";
+  font-size: 2em;
+  color:rgb(255, 255, 20);
+  padding: 0.01em;
+  border-radius: 20px;
+}
+.art3 p {
+  padding-right: 1em;
+  padding-left: 1em;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  border-radius: 15px;
+  background-color: rgba(22, 22, 22, 0.6);
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.9);
+}
+.artx {
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+  text-align: justify;
+  padding-bottom: 0.75em;
+}
+.arte {
+  display: flex;
+  gap: 0.5em;
+  justify-content: center;
+}
+.arte img {
+  border-radius: 20px;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.9);
+}
+.arte img:hover {
+  -webkit-transform: scale(1.15);
+  transform: scale(1.15);
+  transition: transform .7s;
+}
+.tab, .pc {
+  display: none;
+}
+.tit {
+  font-size: 1.3em;
+  font-family: "punk3";
+  font-weight: normal;
+}
+.texto1 {
+  font-size: 0.85em;
+  font-family: "Arial";
+}
+.texto2, .texto3 {
+  font-size: 1em;
+  font-family: "Arial";
+  display: none;
+}
+
+/*___GRID___*/
+.grid {
+  overflow: hidden;
+  max-width: 76em;
+  margin: 0 auto;
+}
+.grid li {
+  margin-left: -0.5em;
+  padding: 1.5em;
+  list-style: none;
+}
+.grid li > article {
+  text-align: center;
+}
+.grid img {
+  border-radius: 15px;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.9);
+}
+.grid img:hover {
+  -webkit-transform: scale(1.15);
+  transform: scale(1.15);
+  transition: transform .7s;
+}
+
+/*___GRID2___*/
+.grid2 {
+  overflow: hidden;
+  max-width: 76em;
+  margin: 0 auto;
+}
+.grid2 li {
+  margin-left: -0.5em;
+  padding: 1.5em;
+  list-style: none;
+}
+.grid2 li > article {
+  text-align: center;
+}
+.grid2 iframe {
+  border-radius: 15px;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.9);
+}
+
+/*___GRID3___*/
+.grid3 {
+  display: grid;
+  grid-gap: 3em;
+  min-height: 100vh;
+  padding-top: 5em;
+  padding-bottom: 3em;
+  padding-right: 1.25em;
+  padding-left: 1.25em;
+}
+.grid3 iframe {
+  border-radius: 25px;
+}
+.grid3 .item:nth-child(1)  { 
+  grid-area: main; 
+}
+.grid3 .item:nth-child(2)  { 
+  grid-area: med; 
+}
+.grid3 .item:nth-child(3)  { 
+  grid-area: big; 
+}
+.grid3 .item:nth-child(2),
+.grid3 .item:nth-child(3) { 
+  background: rgb(255, 255, 20);
+  border-radius: 25px;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.9);
+}
+
+/*___FORMULARIO___*/
+form {
+  padding: 0 10%;
+}
+.formu {
+  width: 95%;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 5px;
+}
+.input {
+  padding:10px;
+}
+label {
+  display: block;
+  margin-bottom: 4px;
+  color: white;
+  font-size: 16px;
+  text-shadow: 0px 2px 1px #0c0c0c;
+  font-family: 'Quicksand', sans-serif;
+}
+input, textarea {
+  width: 100%;
+  padding: 5px 10px;
+  height: 40px;
+  border-radius: 5px;
+  border: none;
+  background: #ffffea;
+  box-shadow: 0 2px 0px #000000;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 16px;
+  color: #000000;
+}
+textarea {
+  height: 122px;
+  padding: 15px 10px;
+  resize: none;
+}
+.enviar input:hover {
+  background-color: rgb(255, 255, 20);
+  transition:all 0.75s;
+}
+input {
+  background: #ffffea;
+  width:100%;
+  border: none;
+  color: rgb(0, 0, 0);
+  padding: 15px 30px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+@media(max-width:768px) {
+  .formu {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+
+
+/*___FOOTER___*/
+footer {
+  text-align: center;
+}
+footer > img {
+	width: 25%;
+  border-radius: 20px;
+}
+footer > a > img {
+  padding: 10px;
+	padding-bottom: 40px;
+	width: 6%;
+}
+footer > a > img:hover {
+	-webkit-transform: scale(1.2);
+	transform: scale(1.2);
+	transition: transform .5s;
+  border-radius: 20px;
+}
+
+
+
+/*___MEDIA_QUERIES___*/
+@media all and (min-width: 304px) {
+    .grid li {
+      width: 50%;
+      float: left;
+    }
+    .grid2 li {
+      width: 100%;
+      float: left;
+    }
+    .grid2 iframe {
+      height: 225%;
+      width: 350%;
+    }
+    .grid2 article {
+      height: 25%;
+      width: 25%;
+    }
+    .grid3 {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "main   main"
+        "med    med"
+        "big    big";
+    }  
+    footer > a > img {
+      width:12%;
+    }
+    @media all and (min-height: 650px){
+        .texto1 {
+          font-size:1.1em;
+        }
+    }
+}
+  
+@media all and (min-width: 640px) {
+    .grid li {
+      width: 33.3333333%;
+    }
+    .grid li.wide {
+      width: 66.666666%;
+    }
+    .grid2 iframe {
+      height: 280px;
+      width: 500px;
+    }
+    .grid2 article {
+      height: 100%;
+      width: 100%;
+    }
+    .grid3 {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "main   main   main   med"
+        "main   main   main   med"
+        "big    big    big    big"
+        "big    big    big    big";
+    }
+    footer > a > img {
+      width:6%;
+    }
+    .tab {
+      display: unset;
+    }
+    .art3 {
+      font-size: 3em;
+    }
+    @media all and (min-height: 650px){
+        .artx {
+          font-size: 1em;
+        }
+    }
+    @media all and (min-width: 900px){
+        .texto1 {
+          font-size: 1em;
+        }
+        .texto2 {
+          display: unset;
+        }
+    }
+}
+
+@media all and (min-width: 1080px) {
+    .grid li {
+      width: 25%;
+    }
+    .grid li.wide {
+      width: 50%;
+    }
+    .grid2 li {
+      width: 50%;
+      float: left;
+    }
+    .grid2 article {
+      height: 100%;
+      width: 100%;
+    }
+    .grid3 {
+      padding-right: 10em;
+      padding-left: 10em;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "main   main   main   med    med"
+        "main   main   main   med    med"
+        "main   main   main   med    med"
+        "big    big    big    big    big"
+        "big    big    big    big    big";
+    }
+    .pc {
+      display: unset;
+    }
+    .texto3 {
+      display: unset;
+    }
+    .artx {
+      font-size: 1.25em;
+    }
+}
+
+@media all and (min-width: 1500px) {
+    .artx {
+      font-size: 1.75em;
+    }
+}
